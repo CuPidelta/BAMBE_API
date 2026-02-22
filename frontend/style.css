@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap");
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(#e2e8f0 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* 1. The Wrapper that creates the Left/Right split */
+.main-wrapper {
+  display: flex;
+  flex-direction: row; /* Enrolled left, Registration right */
+  gap: 32px;
+  width: 100%;
+  max-width: 1100px; /* Wider to fit both sides */
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* 2. Container sizing */
+.container {
+  background: var(--card-bg);
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+}
+
+/* Enrolled Students Side */
+.list-section {
+  flex: 1.4; /* Takes up more space */
+  min-width: 400px;
+}
+
+/* Registration Form Side */
+.form-section {
+  flex: 1; /* Takes up less space */
+  min-width: 320px;
+  position: sticky; /* Keeps the form visible while scrolling the list */
+  top: 40px;
+}
+
+h1,
+h3 {
+  font-weight: 700;
+  margin-top: 0;
+  color: var(--text-main);
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  text-align: center;
+}
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+/* Input & Buttons */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+input,
+select {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: inherit;
+}
+
+#addBtn {
+  background: var(--primary);
+  color: white;
+  padding: 14px;
+  margin-top: 8px;
+}
+#addBtn:hover {
+  background: var(--primary-hover);
+}
+#addBtn.updating {
+  background-color: var(--warning);
+}
+
+#cancelBtn {
+  background: #f1f5f9;
+  color: var(--text-muted);
+  padding: 10px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+/* List Styles */
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background: #f0f9ff;
+  color: #0369a1;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.delete-btn {
+  background: #fff1f2;
+  color: var(--danger);
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Responsive: Stack vertically on small screens */
+@media (max-width: 900px) {
+  .main-wrapper {
+    flex-direction: column-reverse; /* Form on top, List on bottom */
+    align-items: center;
+  }
+  .container {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* Footer logic */
+.footer-area {
+  margin-top: 32px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+.logout-btn {
+  background: red;
+  color: white;
+  border: 1px solid #fee2e2;
+  padding: 10px 24px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  color: white;
+}

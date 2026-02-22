@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Student Management</title>
+    <link rel="stylesheet" href="login-style.css" />
+  </head>
+  <body>
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>Log In</h1>
+        </div>
+
+        <div class="input-group">
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Username" required />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <button id="loginBtn">Sign In</button>
+        </div>
+
+        <p id="errorMsg">Invalid username or password</p>
+      </div>
+    </div>
+    <script src="login.js"></script>
+  </body>
+</html>
